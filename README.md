@@ -19,5 +19,5 @@ This repository publishes **sanitized, reproducible proof artifacts** for the Ne
 See [`shakti-c-class-verified`](https://github.com/Nevxoaulio/shakti-c-class-verified) (`BSD-3-Clause`, IIT Madras SHAKTI C-Class baseline; independent work, not endorsed by IIT Madras).
 
 ## Contact
-- **Founders & Partnerships:** info@nevxoaulio.com | https://www.nevxoaulio.com/
+- **Founders & Partnerships:** hariom@nevxoaulio.com | info@nevxoaulio.com | https://www.nevxoaulio.com/
 - **Location:** Tumakuru, Karnataka, India (Beyond Bengaluru)
