@@ -1,25 +1,23 @@
-# NEVXOAULIO NEX Platform — Public Overview
+# Nevxoaulio NEX Platform — Public Technical Showcase
 
-This repository is the **public showcase** for the NEVXOAULIO NEX Platform.
-It contains roadmap, architecture summary, and evaluation-access information only.
+This repository publishes **sanitized, reproducible proof artifacts** for the Nevxoaulio **NEX Platform** — architecture summaries, simulation vs. full-RC extraction deltas, formal/fault-injection histograms, TVLA side-channel plots, and whitepapers.
 
-- Verified baseline release: https://github.com/Nevxoaulio/shakti-c-class-verified/releases/tag/v3.0.0
-- Architecture summary: `docs/ARCHITECTURE_SUMMARY.md`
-- Roadmap: `docs/ROADMAP.md`
-- Verification summary (baseline only): `docs/VERIFICATION_SUMMARY.md`
-- Evaluation / NDA access: `docs/EVALUATION_ACCESS.md`
+> **Disclosure:** Proprietary RTL, customer-specific wrappers, commercial foundry PDKs, and C-DAC ChipIN-licensed assets are **strictly excluded** from this public repository and maintained privately.
 
-## What is public and what is private
+## Reusable Core IP Status
 
-Public:
-- Verified baseline repository and release (`shakti-c-class-verified` @ `v3.0.0`)
-- Application notes (PDF) attached to the v3.0.0 release
-- This roadmap and architecture summary
+| Engine | Focus | Status | Public Artifacts |
+| --- | --- | --- | --- |
+| **NEX-RV-Safe** | Configurable DCLS / TMR + ECC + WDT + OpenSBI/Linux | `Planned / In Progress` | Architecture brief (TBD) |
+| **NEX-PQC-RoT** | ML-DSA-87 / ML-KEM-1024 / AES-256 / DICE / TVLA | `Planned` | Benchmark & threat model (TBD) |
+| **NEX-DSP-Ctrl** | Streaming FFT/FIR + FOC/SVPWM/MPPT + Safe-Trip FSM | `Planned` | Fixed-point budget & formal summary (TBD) |
+| **NEX-AMS-AFE** | Open-PDK (`Sky130` / `IHP SG13G2`) Bandgap + SAR + Delta-Sigma | `Planned` | Schematic vs. Full-RC corner table (TBD) |
 
-Private / under written agreement only:
-- Core RTL for the reusable IP backbones
-- Verification collateral (unit testbenches, formal wrappers, fault-injection harness)
-- Client-specific derivatives and any NDA/PDK material
+*All published benchmarks explicitly distinguish **Target Spec**, **Simulated (Open PDK)**, **FPGA Measured**, and **Silicon Measured**.*
 
-No license to implement, copy, or commercialize the private IP is granted by this repository.
-See `LICENSE`.
+## Open-Source Sandbox
+See [`shakti-c-class-verified`](https://github.com/Nevxoaulio/shakti-c-class-verified) (`BSD-3-Clause`, IIT Madras SHAKTI C-Class baseline; independent work, not endorsed by IIT Madras).
+
+## Contact
+- **Founders & Partnerships:** info@nevxoaulio.com | https://www.nevxoaulio.com/
+- **Location:** Tumakuru, Karnataka, India (Beyond Bengaluru)
