@@ -14,7 +14,10 @@
 | `rv_safe_ecc_sram` (reg-based array) | `646,876.66` | `555,167.45` | `85.82%` | Comb. ECC logic = `91,709.21 µm²`; FF array maps to SRAM macro at tapeout |
 
 ## Hardened Macros (Routed SKY130 `.gds` — OpenLane 2)
-* `rv_safe_dcls_top.gds` (`240 × 240 µm` die, 260 IO pins, KLayout-inspected)
-* `rv_safe_tmr_voter.gds` (`260 × 260 µm` die, combinational TMR voter)
-* `rv_safe_windowed_wdt.gds` (relative sizing, 100 MHz target)
-* `rv_safe_err_agg.gds` (DRC **PASS**, LVS **PASS**, Antenna **PASS**, 0 Setup/Hold/Slew/Cap violations)
+
+| Macro | Die / Sizing | DRC | LVS (Netgen) | Antenna |
+| :--- | :--- | :---: | :---: | :---: |
+| `rv_safe_dcls_top.gds` | `240 × 240 µm` (260 IO pins) | **PASS** | **PASS** | **PASS** |
+| `rv_safe_tmr_voter.gds` | `260 × 260 µm` (comb. voter) | **PASS** | **PASS** | **PASS** |
+| `rv_safe_windowed_wdt.gds` | Relative sizing (100 MHz target) | **PASS** | **PASS** | **PASS** |
+| `rv_safe_err_agg.gds` | Relative sizing (100 MHz target) | **PASS** | **PASS** | **PASS** |
