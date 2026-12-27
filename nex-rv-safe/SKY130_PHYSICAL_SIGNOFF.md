@@ -1,0 +1,20 @@
+# NEX-RV-Safe Engine 1 — Gate 5 SKY130 Physical Design Summary (Sanitized)
+
+*Open-PDK RTL-to-GDSII hardening performed using OpenLane 2 (`v2.3.10`), Yosys (`0.52`), OpenROAD, Magic (`8.3.489`), Netgen, and KLayout (`0.30.0`) on `sky130A` / `sky130_fd_sc_hd` (`TT 25 °C / 1.80 V`). All metrics are open-PDK physical-design results; no silicon-proven or third-party certification claim is made.*
+
+## Pre-Placement Synthesis Area (`sky130_fd_sc_hd__tt_025C_1v80.lib`)
+
+| Block | Cell Area (µm²) | Sequential Area (µm²) | Sequential Share | Notes |
+| :--- | :---: | :---: | :---: | :--- |
+| `rv_safe_err_agg` | `310.30` | `200.19` | `64.52%` | 27 cells, 8 × `dfrtp_1` |
+| `rv_safe_windowed_wdt` | `2,522.42` | `850.82` | `33.73%` | Windowed watchdog |
+| `rv_safe_tmr_voter` | `3,711.06` | `0.00` | `0.00%` | Pure combinational majority voter |
+| `rv_safe_dcls_top` | `5,407.69` | `3,228.10` | `59.69%` | 383 cells, 129 × `dfrtp_1` |
+| **Control/Safety Logic Subtotal (4 blocks)** | **`11,951.46`** (~0.012 mm²) | **`4,279.10`** | `35.80%` | Entire safety wrapper overhead |
+| `rv_safe_ecc_sram` (reg-based array) | `646,876.66` | `555,167.45` | `85.82%` | Comb. ECC logic = `91,709.21 µm²`; FF array maps to SRAM macro at tapeout |
+
+## Hardened Macros (Routed SKY130 `.gds` — OpenLane 2)
+* `rv_safe_dcls_top.gds` (`240 × 240 µm` die, 260 IO pins, KLayout-inspected)
+* `rv_safe_tmr_voter.gds` (`260 × 260 µm` die, combinational TMR voter)
+* `rv_safe_windowed_wdt.gds` (relative sizing, 100 MHz target)
+* `rv_safe_err_agg.gds` (DRC **PASS**, LVS **PASS**, Antenna **PASS**, 0 Setup/Hold/Slew/Cap violations)
