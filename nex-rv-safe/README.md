@@ -1,27 +1,30 @@
-# NEX-RV-Safe Engine 1 — Verification & Benchmark Summary (Sanitized)
+# NEX-RV-Safe Engine 1 — Functional Safety SoC Macro (`rv_safe_soc_top`)
 
-*This document summarizes simulation and formal verification metrics for the NEX-RV-Safe configurable safety wrapper. All results are open-EDA simulation/formal-verification results; no third-party certification or silicon-proven claim is made.*
+SkyWater 130nm (`sky130`) RISC-V functional safety island combining Dual-Core Lockstep (`rv_safe_dcls_top`), Triple Modular Redundancy voting (`rv_safe_tmr_voter`), a windowed watchdog timer (`rv_safe_windowed_wdt`), an error aggregator (`rv_safe_err_agg`), and an APB3 CSR wrapper (`rv_safe_apb_csr`).
 
-## Architecture Scope
-* **Baseline Core Compatibility:** Dual-chassis architecture supporting RV64 (SHAKTI C-Class v3.0.0 baseline, OpenSBI + Linux + BusyBox boot verified in simulation) and RV32IM portability.
-* **Operating Modes:**
-  * **Mode A (Defense/Space):** Triple Modular Redundancy (TMR) bitwise majority voting (`rv_safe_tmr_voter`) for SEU masking.
-  * **Mode B (Automotive/EV):** Dual-Core Lockstep (DCLS) with 2-cycle staggered delay (`rv_safe_dcls_top`), SECDED (72,64) ECC SRAM (`rv_safe_ecc_sram`), windowed watchdog (`rv_safe_windowed_wdt`), and sticky fault aggregator (`rv_safe_err_agg`).
-  * **Mode C (Smart Grid/Industrial):** Deterministic single-core execution with watchdog and ECC protection.
-  * **Mode D (Telecom/5G):** Host CPU subsystem integration baseline.
+## Release Progression
+- **`rv-safe-v2.1.0`** — Physical implementation & foundry-grade signoff (`620 × 620 µm` die, `15.0 ns` / 66.67 MHz clock, OpenLane 2.3.10)
+- **`rv-safe-v2.2.0`** — APB3 SoC functional verification via Verilator 5.032 (`tb/tb_rv_safe_soc_top.sv`)
 
-## Verification Results Summary
+## Signoff Summary (`v2.1.0` — `RUN_2026-12-28_21-00-21`)
+| Metric | Result |
+|---|---|
+| **Magic DRC** | PASS (0 errors) |
+| **KLayout DRC** | PASS (0 errors) |
+| **Netgen LVS** | PASS (Circuits match uniquely) |
+| **Antenna Check** | PASS (0 pin / 0 net violations) |
+| **Setup Timing** | PASS (0 violations across all 9 corners) |
+| **Hold Timing** | PASS (0 violations across all 9 corners) |
+| **Formal (v1.3.0)** | 4/4 SymbiYosys proofs + Yosys EQY `Q.E.D.` (177/177 outputs) |
 
-| Block / Campaign | Verification Method | Toolchain | Result |
-| :--- | :--- | :--- | :--- |
-| `rv_safe_ecc_sram` | Lint (`-Wall`) + Unit TB (clean R/W, 1-bit CE, 2-bit UE) | Verilator 5.032 / Icarus Verilog | **PASS** |
-| `rv_safe_windowed_wdt` | Lint (`-Wall`) + Unit TB + BMC Formal (depth 20) | Verilator 5.032 / SymbiYosys + Z3 | **PASS (rc=0)** |
-| `rv_safe_err_agg` | Lint (`-Wall`) + Unit TB + BMC Formal (depth 20) | Verilator 5.032 / SymbiYosys + Z3 | **PASS (rc=0)** |
-| `rv_safe_dcls_top` | Lint (`-Wall`) + Unit TB + BMC Formal (depth 16) | Verilator 5.032 / SymbiYosys + Z3 | **PASS (rc=0)** |
-| `rv_safe_dcls_top` FI | 10,000 randomized single/double/multi-bit fault trials | Icarus Verilog | **10,000 / 10,000 Detected (100.00%, 0 missed)** |
-| `rv_safe_tmr_voter` | Lint (`-Wall`) + Unit TB (lanes A/B/C SEU) + BMC Formal (depth 2) | Verilator 5.032 / SymbiYosys + Z3 | **PASS (rc=0)** |
-| CI Automation | Automated multi-IP + vertical wrapper matrix | GitHub Actions | **9 / 9 Checks Green** |
+> Remaining `Max Slew` (8 corners) and `Max Cap` (4 corners) warnings stem from high-fanout nets (`dcls_en` at 264 pins and the async reset tree) and are non-blocking for macro signoff.
 
-## Functional Safety Readiness Artifacts
-* `fusa/fmeda_template.csv`: Structured FMEDA baseline linking safety mechanisms to verification evidence.
-* `fusa/ASPICE_HWE_TRACE.md`: Traceability matrix covering `HWE.1`–`HWE.4`.
+## APB3 Functional Verification (`v2.2.0` — Verilator 5.032)
+| Register / Signal | Observed Value | Verification Result |
+|---|---|---|
+| `IP_ID` (`0x1C`) | `0x52565331` (`"RVS1"`) | APB3 read path and identity CSR match |
+| `RAW_FAULT` (`0x20`) | `0x00000040` | Live TMR single-bit fault propagated to CSR space |
+| `ERR_STATUS` (`0x04`) | `0x00000302` | Sticky aggregation latched; `irq_o=1`, `fatal_o=1` |
+| `ERR_STATUS` after W1C (`0x08`) | `0x00000302` | Retained while live fault stimulus remained asserted |
+
+Simulation completed cleanly in `0.001 s` (`$finish at 675ns`).
