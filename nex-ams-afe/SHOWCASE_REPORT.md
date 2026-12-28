@@ -40,7 +40,6 @@
 
 - **Pre-Tapeout Checklist:** Common-centroid & guard-ring layout → Netgen LVS clean → Magic full R+C extraction → `N = 200` Monte Carlo mismatch runs → Re-measure Schematic vs Full-RC deltas.
 - **MPW Target Evaluation:** Compare shuttle slot availability, harness compatibility, and packaging cost across **Efabless chipIgnite** vs **wafer.space** prior to locking final silicon submission.
-<<<<<<< HEAD
 
 ## 3. v1.1.0 Additions (Schematic / Behavioral)
 - **Gate 1 Bandgap Line Regulation (`1.62–1.98 V` @ `27 °C`):** `0.694 mV/V` (`tt`) / `0.689 mV/V` (`ff`) / `0.694 mV/V` (`ss`) — **PASS** (`≤ 2.0 mV/V` target).
@@ -48,8 +47,6 @@
 - **Gate 3 Non-Ideal `DSM2 + sinc3` (`A0 = 75.98 dB`, `Cs = 2.048 pF` `kT/C` @ `27 °C`):**
   - `OSR = 256` (`16 kSPS`): **`100.33 dB` / `16.37 bits`** (`+0.33 dB` vs. `100 dB` ref)
   - `OSR = 1024` (`4 kSPS`): **`112.13 dB` / `18.33 bits`** (`+12.13 dB` vs. `100 dB` ref)
-=======
 - **Gate 1 LDO Dropout / Load Regulation (`1.50 V` out, `0–10 mA`, `w=800u, l=0.5u, nf=80`):**
   - Dropout @ `10 mA`: **`162.89 mV` (`tt`)** / **`146.92 mV` (`ff`)** / **`182.13 mV` (`ss`)** — **PASS** (`≤ 200 mV` target)
   - Load Reg (`0–10 mA`): **`0.756 mV` (`tt`)** / **`0.738 mV` (`ff`)** / **`0.772 mV` (`ss`)**
->>>>>>> 7247a74 (ams-afe/docs: record StrongARM v12 PEX corner probe and signoff notes)
