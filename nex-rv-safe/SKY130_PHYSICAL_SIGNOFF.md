@@ -16,10 +16,12 @@
 
 ## Hardened Macros (Routed SKY130 `.gds` — OpenLane 2)
 
-| Macro | Die / Sizing | DRC | LVS (Netgen) | Antenna |
-| :--- | :--- | :---: | :---: | :---: |
-| `rv_safe_dcls_top.gds` | `240 × 240 µm` (260 IO pins) | **PASS** | **PASS** | **PASS** |
-| `rv_safe_tmr_voter.gds` | `260 × 260 µm` (comb. voter, custom SDC) | **PASS** | **PASS** | **PASS** |
-| `rv_safe_windowed_wdt.gds` | Relative sizing (100 MHz target) | **PASS** | **PASS** | **PASS** |
-| `rv_safe_err_agg.gds` | Relative sizing (100 MHz target) | **PASS** | **PASS** | **PASS** |
-| `rv_safe_top.gds` (unified island) | `520 × 520 µm` (590 IO pins, 4-block wrap) | **PASS** | **PASS** | 1 pin / 1 net (`met1`) |
+| Macro | Die / Sizing | DRC | LVS (Netgen) | Antenna | Setup / Hold (9 Corners) |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| `rv_safe_dcls_top.gds` | `240 × 240 µm` (260 IO pins) | **PASS** | **PASS** | **PASS** | Clean |
+| `rv_safe_tmr_voter.gds` | `260 × 260 µm` (comb. voter, custom SDC) | **PASS** | **PASS** | **PASS** | Clean |
+| `rv_safe_windowed_wdt.gds` | Relative sizing (100 MHz target) | **PASS** | **PASS** | **PASS** | Clean |
+| `rv_safe_err_agg.gds` | Relative sizing (100 MHz target) | **PASS** | **PASS** | **PASS** | Clean |
+| `rv_safe_top.gds` (unified island, `v1.2.0`) | `600 × 600 µm` (642 IO pins, 12.0 ns SDC) | **PASS** | **PASS** | **PASS** | **0 Setup / 0 Hold** |
+
+*Note: On the flat `rv_safe_top` wrapper, residual max-slew/max-cap warnings are driven by the high-fanout top-level reset net (`net1`, 260 pins); switching to a hierarchical macro assembly eliminates those warnings cleanly.*
