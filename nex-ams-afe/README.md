@@ -16,8 +16,7 @@ Analog/mixed-signal front-end reference IP targeting `sky130A` (`1.8 V` nominal,
 
 See [`SHOWCASE_REPORT.md`](./SHOWCASE_REPORT.md) for full `tt`/`ff`/`ss` corner spreads and explicit post-layout/silicon status.
 
-## Pending Work (Future `v1.1.0`)
-- Monte Carlo (`N = 200`), line regulation, and LDO dropout/load regulation sweeps.
+## Pending Work (Future `v1.2.0`)
 - Analog layout, Netgen LVS, and Magic C-only / full R+C parasitic extraction.
 - Silicon bench characterization.
 
