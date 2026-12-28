@@ -1,6 +1,6 @@
 # NEX-AMS-AFE (Engine 4)
 
-Analog/mixed-signal front-end reference IP targeting `sky130A` (`1.8 V` nominal, `-40 °C` to `+125 °C` industrial range, `+150 °C` thermal trip anchor), tagged **`ams-afe-v1.0.0`**.
+Analog/mixed-signal front-end reference IP targeting `sky130A` (`1.8 V` nominal, `-40 °C` to `+125 °C` industrial range, `+150 °C` thermal trip anchor), tagged **`ams-afe-v1.1.0`**.
 
 > **Honest Scope:** **Simulated (Open PDK, Schematic / Behavioral Baseline)** — **NOT** post-layout R+C extracted, **NOT** silicon-proven.
 
