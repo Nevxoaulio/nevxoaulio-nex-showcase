@@ -11,7 +11,7 @@ This repository publishes **sanitized, reproducible proof artifacts** for the Ne
 | **NEX-RV-Safe** | Configurable DCLS / TMR + ECC + WDT + OpenSBI/Linux | `SKY130 Signed Off (rv-safe-v1.1.0)` | [`README`](./nex-rv-safe/README.md) · [`SKY130 Signoff`](./nex-rv-safe/SKY130_PHYSICAL_SIGNOFF.md) |
 | **NEX-PQC-RoT** | ML-DSA-87 / ML-KEM-1024 / AES-256 / DICE / TVLA | `In Progress` | Benchmark & threat model (TBD) |
 | **NEX-DSP-Ctrl** | Streaming FFT/FIR + FOC/SVPWM/MPPT + Safe-Trip FSM | `SKY130 Signed Off (dsp-ctrl-v1.0.0)` | [`README`](./nex-dsp-ctrl/README.md) · [`SKY130 Signoff`](./nex-dsp-ctrl/SKY130_PHYSICAL_SIGNOFF.md) |
-| **NEX-AMS-AFE** | Open-PDK (`Sky130` / `IHP SG13G2`) Bandgap + SAR + Delta-Sigma | `Schematic Baseline (ams-afe-v1.0.0)` | [`README`](./nex-ams-afe/README.md) |
+| **NEX-AMS-AFE** | Open-PDK (`Sky130` / `IHP SG13G2`) Bandgap + SAR + Delta-Sigma | `Schematic Baseline (ams-afe-v1.0.0)` | [`README`](./nex-ams-afe/README.md) · [`Showcase Report`](./nex-ams-afe/SHOWCASE_REPORT.md)|
 
 *All published benchmarks explicitly distinguish **Target Spec**, **Simulated (Open PDK)**, **FPGA Measured**, and **Silicon Measured**.*
 
