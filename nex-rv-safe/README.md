@@ -4,7 +4,7 @@ SkyWater 130nm (`sky130`) RISC-V functional safety island combining Dual-Core Lo
 
 ## Release Progression
 - **`rv-safe-v2.1.0`** — Physical implementation & foundry-grade signoff (`620 × 620 µm` die, `15.0 ns` / 66.67 MHz clock, OpenLane 2.3.10)
-- **`rv-safe-v2.2.0`** — APB3 SoC functional verification via Verilator 5.032 (`tb/tb_rv_safe_soc_top.sv`)
+- **`rv-safe-v2.2.0`** — APB3 SoC functional verification via Verilator 5.032 (`tb/tb_rv_safe_soc_top.sv`), frozen with verified W1C fault-clear recovery
 
 ## Signoff Summary (`v2.1.0` — `RUN_2026-12-28_21-00-21`)
 | Metric | Result |
@@ -25,6 +25,6 @@ SkyWater 130nm (`sky130`) RISC-V functional safety island combining Dual-Core Lo
 | `IP_ID` (`0x1C`) | `0x52565331` (`"RVS1"`) | APB3 read path and identity CSR match |
 | `RAW_FAULT` (`0x20`) | `0x00000040` | Live TMR single-bit fault propagated to CSR space |
 | `ERR_STATUS` (`0x04`) | `0x00000302` | Sticky aggregation latched; `irq_o=1`, `fatal_o=1` |
-| `ERR_STATUS` after W1C (`0x08`) | `0x00000302` | Retained while live fault stimulus remained asserted |
+| `ERR_STATUS` after W1C (`0x08`) | `0x00000000` | Cleared cleanly once live TMR fault deasserted |
 
-Simulation completed cleanly in `0.001 s` (`$finish at 675ns`).
+Simulation completed cleanly in `0.001 s` (`$finish at 705ns`).
