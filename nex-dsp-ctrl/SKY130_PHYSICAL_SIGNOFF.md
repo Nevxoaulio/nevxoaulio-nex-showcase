@@ -6,7 +6,7 @@
 - **Status:** **7/7 core blocks routed to GDSII — DRC PASS, LVS PASS**
 
 ## Gate 5A–5B: Formal & Pre-PnR Verification
-- `safe_trip_dual_fsm`: Verilator lint (`-Wall`) **PASS**, SymbiYosys BMC (`safe_trip_dual_fsm.sby`) **PASS**, SKY130 gate-level synth: `193` cells (`41` FFs, `1,889.31 µm²`).
+- `safe_trip_dual_fsm`: Verilator lint (`-Wall`) **PASS**, SymbiYosys BMC/Cover/Prove (`safe_trip_dual_fsm.sby`) **PASS**, SKY130 gate-level synth: `193` cells (`41` FFs, `1,889.31 µm²`).
 
 ## Gate 5C: OpenLane 2 RTL-to-GDSII Summary
 
@@ -44,13 +44,13 @@
 | `mppt_pll_core` | 26.0 | **+3.848** | **+0.112** | 2.70 mW | PASS / PASS | **CLOSED** |
 | `dekf_accum_lite` | 28.0 | **+1.398** | **+0.422** | 8.96 mW | PASS / PASS | **CLOSED** |
 | `metrology_q15_q31` | 28.0 | **+1.534** | **+0.108** | 10.95 mW | PASS / PASS | **CLOSED** |
-| `fir_polyphase` | 35.0 | **+2.452** | **+0.116** | 455.65 mW | PASS / PASS | **CLOSED** |
+| `fir_polyphase` | 36.0 | **+2.025** | **+0.166** | 472.13 mW | PASS / PASS | **CLOSED** |
 | `fft1024_stream` | 34.0 | `-0.493` | **+0.114** | 65.96 mW | PASS / PASS | DRC/LVS/Hold PASS |
 | `foc_svpwm_core` | 125.0 | `-12.650` | **+0.110** | N/A (`0.22 µW` leakage) | PASS / PASS | DRC/LVS/Hold PASS |
 
 ## Signoff Caveats & v1.1 Path
 - **`fft1024_stream`:** Minor `-0.493 ns` setup shortfall at `34.0 ns` (~29.4 MHz); bumping to `36.0 ns` (~27.8 MHz) clears setup slack across all corners.
 - **`foc_svpwm_core`:** Unpipelined single-cycle Clarke/Park/PI/SVPWM critical path characterizes at ~`137.65 ns` (`ss_100C_1v60`, ~`7.26 MHz`). Dynamic power in `metrics.json` (`3,486,074`) is an OpenSTA overflow artifact caused by heavy slew/cap violations on large nets; leakage power is normal (`2.24e-07 W`). Adding 2 pipeline stages in `v1.1` will recover the `25–40 MHz` target.
-- **Residual Antennas:** `1` pin/net warning each on `fir_polyphase` and `foc_svpwm_core`; `2` on `fft1024_stream`.
+- **Residual Antennas:** `0` on `fir_polyphase` (cleared in `gate5_36ns_v4` with `GRT_ANTENNA_MARGIN: 60`, `GRT_ANTENNA_ITERS: 30`); `1` pin/net warning on `foc_svpwm_core`; `2` on `fft1024_stream`.
 
 *Note: Sanitized signoff summary only. No proprietary PDK files, GDSII binaries, or raw logs are committed.*
