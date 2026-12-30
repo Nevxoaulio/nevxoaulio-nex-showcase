@@ -2,7 +2,7 @@
 
 ![Status](https://img.shields.io/badge/Status-Gate_5_&_6_SKY130_Signoff-brightgreen)
 ![DRC/LVS](https://img.shields.io/badge/Macro_Signoff-7%2F7_DRC%2FLVS_PASS-brightgreen)
-![Active_Block](https://img.shields.io/badge/foc__svpwm__core-Antenna%2FSlew_Closure-yellow)
+![Active_Block](https://img.shields.io/badge/dsp__ctrl__top-gate6__slew__v23_Frozen-blue)
 ![PDK](https://img.shields.io/badge/PDK-SKY130A_(OpenLane_2)-blue)
 ![Next Milestone](https://img.shields.io/badge/Next_Milestone-Arty_A7_Benchtop_Demo-blue)
 
@@ -10,7 +10,7 @@
 
 ## 1. Executive Hook
 
-**NEX-DSP-Ctrl** is a deterministic, hardware-accelerated digital signal processing and motor-control silicon subsystem built around **Field-Oriented Control with Space Vector PWM (`foc_svpwm_core`)** and **polyphase FIR filtering (`fir_polyphase`)**. Designed for high-efficiency electric vehicle (EV) traction inverters, industrial servo drives, and precision motion controllers, it eliminates software interrupt jitter and offloads high-frequency current-loop math into a physically closed, foundry-portable RTL macro suite.
+**NEX-DSP-Ctrl** is a deterministic, hardware-accelerated digital signal processing and motor-control silicon subsystem built around **Field-Oriented Control with Space Vector PWM (`foc_svpwm_core`)** and **polyphase FIR filtering (`fir_polyphase`)**, integrated at top level in **`dsp_ctrl_top`**. Designed for high-efficiency electric vehicle (EV) traction inverters, industrial servo drives, and precision motion controllers, it eliminates software interrupt jitter and offloads high-frequency current-loop math into a physically closed, foundry-portable RTL macro suite.
 
 ---
 
@@ -44,9 +44,11 @@ Teams designing real-time power electronics and motion-control silicon face thre
 
 ## 5. System Integration Snapshot (Architecture & Interfaces)
 
+- **Top-Level Integration:** `dsp_ctrl_top` (frozen baseline at `gate6_slew_v23` with archived triage notes in `gate6_slew_v23_freeze/`).
 - **Core Blocks:**
   - `foc_svpwm_core`: Hardware Field-Oriented Control (Clarke/Park transforms, PI current regulators, inverse Park, and Space Vector PWM generation).
   - `fir_polyphase`: Parameterized polyphase FIR filter engine for high-throughput decimation/interpolation and feedback conditioning.
+  - Companion sub-macros integrated across the subsystem (`fft1024_stream`, `dekf_accum_lite`, `metrology_q15_q31`, `mppt_pll_core`, `safe_trip_dual_fsm`).
 - **Control & Protection Expansion (`NEX-SiC-Ctrl` Companion Path):** Pairs around the frozen `foc_svpwm_core` interface with an ADI AD2S1210-class Resolver-to-Digital Converter (RDC) SPI controller, formal-proven hardware desaturation/shoot-through protection FSM, and IEEE 1801 UPF power-intent checks.
 - **Target Evaluation Platform:** Digilent Arty A7-100T FPGA benchtop BLDC/PMSM motor-control demo package.
 
@@ -56,9 +58,9 @@ Teams designing real-time power electronics and motion-control silicon face thre
 
 *Note: This public repository is a sanitized showcase. Production deliverables are licensed separately under NDA:*
 
-- [ ] Synthesizable RTL (`foc_svpwm_core`, `fir_polyphase`, and control wrappers)
+- [ ] Synthesizable RTL (`foc_svpwm_core`, `fir_polyphase`, `dsp_ctrl_top`, and control wrappers)
 - [ ] OpenLane 2 hardening configs, SDC timing constraints, and floorplan scripts (commercial-flow portable)
-- [ ] Signoff views (`.gds`, `.lef`, `.def`, `.odb`, `.lib`, `.sdf`, `.spef`, netlists)
+- [ ] Signoff views (`.gds`, `.lef`, `.def`, `.odb`, `.lib`, `.sdf`, `.spef`, netlists) and frozen `gate6_slew_v23` triage manifests
 - [ ] Self-checking simulation testbenches & formal-verification harnesses
 - [ ] Integration guide, register-map documentation, and timing/interface specs
 - [ ] Optional Digilent Arty A7-100T FPGA evaluation bitstream & demo package
@@ -70,8 +72,10 @@ Teams designing real-time power electronics and motion-control silicon face thre
 - **Completed Milestones:**
   - Gate 5 & Gate 6 SKY130 signoff (`feat/dsp-ctrl/gate5-integration`, PR #20) with **7/7 DRC/LVS PASS** across signed-off DSP/control macros.
   - Gate 5 missing RTL/formal/metrics artifact sync completed on `main` (`65a5969`, PR #21).
+  - Top-level `dsp_ctrl_top` frozen at `gate6_slew_v23` (**12 post-DRT antenna pins**; **52 cleaned unique `max_ss_100C_1v60` slew pins** triaged into 13 legacy `ANT_V*` diode artifacts, 11 macro-bus pins, and 28 residual logic/wire pins).
+  - TritonRoute `endFR()` crash isolated via `gate6_slew_v24_check`: re-running GRT/DRT from `gate6_slew_v23`'s detailed-routing ODB completed without `Signal 11`, confirming the `gate6_slew_v24` segfault in `odb::dbAccessPoint::destroy()` / `updateDbAccessPoints()` came from in-place `dbInst_destroy` mutation on a routed ODB rather than a tool regression.
 - **Active / Next Milestones:**
-  - Final physical-design closure on `foc_svpwm_core` (`gate5_36ns_v3` on `sky130A`) resolving remaining post-route antenna violations and `100C_1v60` max slew/fanout warnings.
+  - Waiver review or single pre-DRT (post-placement/pre-routing) ECO pass for `dsp_ctrl_top` targeting the 4 antenna nets above `1.3x` (`net2131` `2.44x`, `net1195` `2.00x`, `net1118` `1.58x`, `net107` `1.39x`), the 8 borderline `met1` pins (`1.05x–1.26x`), and `u_metrology_q15_q31/i2_acc_o` slew margins.
   - Complete `NEX-SiC-Ctrl` wrapper integration (RDC SPI + formal desat/shoot-through FSM + UPF 4.0 safe-state checks) and live Arty A7-100T benchtop motor demo.
 
 ---
@@ -86,13 +90,14 @@ Teams designing real-time power electronics and motion-control silicon face thre
 | :--- | :--- | :--- | :--- |
 | **Gate 5 & 6 Macro Suite (PR #20)** | **PASSED** | **7/7 DRC/LVS PASS** on `sky130A` | Signoff Measured |
 | **Gate 5 RTL / Formal / Metrics Sync (PR #21)** | **PASSED** | Merged to `main` (`65a5969`) | Verified |
-| **`foc_svpwm_core` Detailed Route (`gate5_36ns_v3`)** | **IN PROGRESS** | Post-route closure: **38 net / 45 pin antenna violations** remaining | In-Progress PNR |
-| **`foc_svpwm_core` Corner Slew / Fanout (`100C_1v60`)** | **WARNING** | Max slew & max fanout violations under active optimization | In-Progress PNR |
+| **`dsp_ctrl_top` Baseline (`gate6_slew_v23`)** | **FROZEN** | Clean route; **12 antenna pins** (4 `> 1.3x`, 8 `met1` `1.05x–1.26x`); **52 cleaned slew pins** triaged | Frozen Baseline |
+| **TritonRoute `endFR()` Isolation (`gate6_slew_v24_check`)** | **PASSED** | Re-entry from `gate6_slew_v23` routed ODB completed without `Signal 11` (12 antennas unchanged) | Verified Isolation |
 | **Silicon / Tape-Out** | **PENDING** | Pre-MPW; not silicon-proven | Pending |
 
 ### Known Limitations & Engineering Honesty Notes
 
-- `foc_svpwm_core` (`gate5_36ns_v3`) is still closing its final post-route antenna (38 net / 45 pin) and `100C_1v60` max slew/fanout checks; those numbers are reported transparently until the clean 0-violation run is frozen.
+- `dsp_ctrl_top` (`gate6_slew_v23`) retains 12 post-DRT antenna pins (`net2131` `2.44x` on `met2`, `net1195` `2.00x`, `net1118` `1.58x`, `net107` `1.39x`, plus 8 `met1` pins at `1.05x–1.26x`) and 52 cleaned `max_ss_100C_1v60` slew pins: 13 legacy `ANT_V*` diode artifacts (including `-2.47 ns` and `-2.05 ns` spikes), 11 macro-bus pins (`u_metrology_q15_q31/i2_acc_o` with 7 bits, `u_foc_svpwm_core/id_meas_o` with 4 borderline bits), and 28 residual logic/wire pins.
+- In-place `dbInst_destroy` on a routed ODB leaves stale access-point references that trigger `Signal 11` in TritonRoute's `endFR()` writer; any future diode pruning must occur pre-routing (post-placement) rather than post-DRT.
 - Commercial tape-out requires final foundry-specific signoff (commercial STA, DRC/LVS, CDC/UPF dynamic checks) on the target process node.
 
 ---
