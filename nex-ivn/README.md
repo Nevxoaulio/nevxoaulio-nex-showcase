@@ -66,7 +66,8 @@
 | Lint | `tb_top` + `nex_ivn_canxl_if` | Verilator 5.032 `--timing` | **PASSED** (0 errors, 10 ms) | Lint Clean |
 | Smoke Sim | `tb/verilator_smoke.sv` | Verilator 5.032 | **PASSED** (`SMOKE_PASS: TEC=0 REC=0` at `5us`) | Sim Measured |
 | Smoke Sim | `tb/tb_top.sv` | Verilator 5.032 | **PASSED** (`TB_TOP_SMOKE_PASS` at `300ns`, 0.001 s) | Sim Measured |
-| Synth / CDC | `yosys -m slang`, `checkrtl` / `cdc_snitch` | Open-source flow | **SKIPPED** (not installed in current WSL2 environment) | Tool Pending |
+| Synth / Elaboration | All 7 standalone RTL tops | Yosys 0.52 + `slang` | **PASSED** (0 errors, 0 warnings, 0 latches, `check -assert` clean; `nex_ivn_eth_canxl_bridge`: 32,768-bit FIFO) | Synth Clean |
+| Open-Source CDC | `checkrtl` / `cdc_snitch` | Open-source flow | **SKIPPED** (not installed; commercial CDC/RDC signoff remains mandatory tapeout gate) | Tool Pending |
 
 ### Known Limitations, Disclosures & Engineering Honesty Notes
 - **Commercial CDC/RDC Signoff Audit Gate:** Open-source static CDC/RDC tools provide pre-synthesis structural checks only. **Commercial CDC/RDC signoff (e.g., Synopsys VC SpyGlass CDC or Cadence JasperGold CDC/RDC) remains the mandatory final silicon-tapeout audit gate** for all Tier-1 and OEM licensees.
