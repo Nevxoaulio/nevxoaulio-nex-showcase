@@ -78,3 +78,12 @@
 This public README contains sanitized architectural descriptions, verification summaries, and interface snapshots only. Proprietary RTL source code, internal bus wrappers, commercial foundry PDKs, and licensed third-party assets are strictly excluded.
 
 For licensing, evaluation access, or custom ASIC/FPGA integration inquiries, contact **hariom@nevxoaulio.com**.
+
+### Gate 1 & Gate 2 Progress (Top-Level Integration & Formal)
+| Check | Target | Tool | Result | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| Top-Level Synth / Elab | `nex_ivn_top` (all 7 modules) | Yosys 0.52 + `slang` | **PASSED** (0 errors, 0 warnings, 1,313 wires, 1,114 cells, 0 latches, 32,768-bit FIFO) | Synth Clean |
+| Top-Level Lint | `nex_ivn_top` | Verilator 5.032 (`-Wall`) | **0 functional errors** (21 benign unused-signal/param warnings) | Lint Reviewed |
+| Formal BMC (Depth 20) | `nex_ivn_cdc_2ff` | SymbiYosys + Z3 4.13.3 | **PASSED** (`rc=0`, 0 traces/violations) | Formal Pass |
+| Multi-Clock Constraints | `clk_sys` (100 MHz) / `clk_can` (80 MHz) | SDC | Async clock groups & I/O delays authored | Ready for PnR |
+| OpenLane 2 Physical Flow | `nex_ivn_top` (`sky130A`) | OpenLane 2.3.10 | Config staged (`sky130_fd_sc_hd`); PnR/DRC/LVS/STA pending run | Staged |
