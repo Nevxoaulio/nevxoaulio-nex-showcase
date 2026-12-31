@@ -60,11 +60,11 @@
 | UPF 4.0 Check | `check_upf_40.py` | **PASSED** | 11 crossings verified, 0 deprecated tokens | Static Audit |
 | UPF Brownout | `upf_brownout.sby` | **PASSED** | Isolation clamping verified under brownout in always-on domain | Formal Proven |
 | RTL Lint | Verilator 5.032 (`nex_sic_ctrl_top.sv`) | **PASSED** | 0 errors (`-Wall -Wno-WIDTH -Wno-UNUSED -Wno-PINCONNECTEMPTY`), 0.031 s | Lint Clean |
-| FPGA Build | `build_vivado.tcl -tclargs a7_100t` | **PENDING** | Vivado not installed in WSL environment | Script Ready |
+| FPGA Bitstream (OpenXC7) | `apio build` (`arty-a7-100t`) | **PASSED** | `xc7a100tcsg324-1`: **169.52 MHz** Fmax (+69% margin), 1,297 LUT (2%), 447 FF, 3 DSP48E1, 43 PAD | Bitstream Built |
 | Benchtop UART | `nex_telemetry_dashboard.py` | **PENDING** | No Arty A7-100T attached to WSL (`/dev/ttyUSB1`) | Tool Ready |
 
 ### Known Limitations & Engineering Honesty Notes
-- **Off-WSL Hardware/EDA Dependencies:** Vivado batch synthesis (`build_vivado.tcl`) and physical Arty A7-100T UART bring-up (`nex_telemetry_dashboard.py`) were not executed in WSL because Vivado and the physical board are not present in this environment.
+- **OpenXC7 vs. Vivado & Benchtop Hardware:** Arty A7-100T bitstream generation completed via OpenXC7 (`apio build`, Yosys 0.71 + `nextpnr-xilinx`). `build_vivado.tcl` remains available for Vivado signoff. Physical flashing (`apio upload`) and UART bring-up (`nex_telemetry_dashboard.py`) require an attached Arty A7-100T board (`0403:6010`).
 - **SPI `t_CSH` Margin:** In `rdc_ad2s1210_ctrl.sv`, `spi_cs_n` currently deasserts on the same clock edge as the 8th falling `spi_sclk`. Adding a 1-cycle CS hold state is recommended prior to silicon tapeout / physical AD2S1210 bring-up.
 - **Commercial LP Signoff:** `check_upf_40.py` performs static structural auditing only. Commercial low-power signoff (e.g., Synopsys VC LP / Cadence Conformal LP) remains a separate tapeout gate.
 
