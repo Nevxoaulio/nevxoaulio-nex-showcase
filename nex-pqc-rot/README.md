@@ -138,3 +138,19 @@ Architectural upgrades planned for **NEX-PQC-RoT v2** map directly to standardiz
 | **Low-Complexity NWC** (`ntt_256_engine`) | **Twiddle factor pushing (`twpush`) & pulling (`twpull`)** with `2⁻¹ mod q` per-stage scaling, eliminating separate NWC pre/post-processing stages | **IEEE MWSCAS 2025**, *"Alternative Derivation of Low-Complexity NTT & INTT,"* pp. 445–447 (DOI: `10.1109/MWSCAS53549.2025.11244551`) |
 | **High-Order Side-Channel Protection** (`ml_kem_ctrl`, `aes256_masked`) | Hardware masking framework & TVLA leakage evaluation (<code>&#124;t&#124; &lt; 4.5</code> Welch's t-test) | **Camacho-Ruiz et al.**, **IACR TCHES**, Vol. 2026, Issue 2, pp. 272–295 (DOI: `10.46586/tches.v2026.i2.272-295`); **ISO/IEC 17825** |
 | **PQC Standards** | Category 5 Lattice Signatures & Key Encapsulation | **NIST FIPS 204** (ML-DSA-87, Aug 2024); **NIST FIPS 203** (ML-KEM-1024, Aug 2024) |
+
+## Next-Gen `v2` Datapath Verification Status (ML-DSA-87 / ML-KEM-1024)
+
+Alongside the signed-off `v1/v6` baseline (`pqc_rot_top`), a unified next-generation `v2` datapath (`pqc_rot_v2_core`) has been developed and verified through Gates 0–6 using peer-reviewed hardware optimizations:
+
+* **Architecture & Research Lineage:**
+  * Conflict-free 16-bank coefficient memory (`ntt_coeff_bank16`) with Stage-2 cyclic addressing and single-edge async `zeroize_n` (*Mandal & Roy, IEEE TCAS-I, 2024*).
+  * Dual-mode Winograd butterfly unit (`ntt_winograd_bfu`) supporting ML-DSA-87 and ML-KEM-1024 with fused $2^{-1} \bmod q$ per-stage scaling (*MWSCAS 2025*).
+  * Interleaved folded matrix-vector multiplier PE (`ml_kem_folded_mv`) with $\gamma = 2$ stream interleaving and in-place recursive accumulation (*IEEE ISCAS 2024*).
+* **Verification Summary (Gates 0–6):**
+  * **Gate 0 (Spec):** Architecture specification and roadmap locked.
+  * **Gates 1–3 (Unit Sim):** Verilator 5.032 standalone smoke tests — `3/3 PASS` per block (zero lint errors).
+  * **Gate 4 (Integration Sim):** Unified `pqc_rot_v2_core` co-simulation — `3/3 PASS` (FWD BFU path, folded MV path, async `zeroize_n`).
+  * **Gate 5 (Formal BMC):** SymbiYosys (`smtbmc z3`) bounded model checking on `ntt_coeff_bank16_bmc` — `PASS (rc=0)` proving `zeroize_n` clearing and pairwise-distinct Stage-2 bank addresses.
+  * **Gate 6 (Synthesis Check):** Yosys 0.52 elaboration and assertion check — clean, zero unintended latches (`0` `$dlatch`/`$_DLATCH_`).
+* **Next Step:** Pre-PnR hardening (replacing behavioral `% Q` with explicit K-RED/Barrett reduction and narrowing the top-level bus wrapper for `sky130A` I/O perimeter budgets) prior to OpenLane 2 physical implementation.
