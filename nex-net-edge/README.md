@@ -77,3 +77,24 @@
 This public README contains sanitized architectural descriptions, verification summaries, and interface snapshots only. Proprietary RTL source code, internal testbenches, and driver implementations are strictly excluded.
 
 For licensing, evaluation access, or custom ASIC/FPGA integration inquiries, contact **hariom@nevxoaulio.com**.
+
+## Verified Milestones (Tag: `nex-net-edge-v2.0-e2e`)
+
+### Cryptographic & Data-Plane Verification (Verilator 5.032)
+All Known-Answer Tests (KATs) execute on the full RTL hierarchy (`nex_aes256_ctr_pipe` + `nex_ghash_koa_pipe` + `nex_net_edge_top`) with zero behavioral reference substitutions.
+
+| Suite | Standard / Vector | Scope | Result |
+| :--- | :--- | :--- | :--- |
+| **AES-128 / AES-256 Block Core** | FIPS 197 (App. B, C.1, C.3) | Single-block cipher correctness | **3/3 PASS** |
+| **MACsec Hash Subkey (`H`)** | IEEE 802.1AE-2018 (Tables C-9, C-10) | `H = E(K, 0^128)` for GCM-AES-128/256 | **2/2 PASS** |
+| **MACsec Integrity-Only ICV** | IEEE 802.1AE-2018 (Tables C-9–C-12) | 60B Table C-8 frame (`P = 0`), GCM & XPN 128/256 | **4/4 PASS** |
+| **Full GCM (Conf. + Integrity)** | NIST SP 800-38D (TC4, TC16) | 60B PT + 20B AAD, CTR encryption + partial-block mask + tag | **2/2 PASS** |
+
+**Total:** **11/11** KATs passing bit-for-bit on cycle-accurate Verilator simulation.
+
+### Synthesis Readiness & Timing Constraints
+- **Conversion & Elaboration:** Clean elaboration through `sv2v v0.0.13` → Yosys (`hierarchy -check`, `proc/opt/fsm/memory`, `check -assert`) with zero syntax errors and zero inferred latches.
+- **Timing Target (`nex_net_edge_top.sdc`):** Constrained at **250 MHz (`4.0 ns`)** for the standalone crypto/data-plane core (`clk_core`), with asynchronous clock-group scaffolding for multi-clock full-chip integration (`clk_core`, `clk_serdes`, `clk_csr`).
+- **Pre-Silicon Engineering Notes:**
+  - AES-128/256 round and key-expansion logic is currently combinational per block (1 block/cycle throughput in simulation); pipelining rounds or registering the key schedule is planned for ≥250 MHz post-PnR timing closure.
+  - Physical signoff (OpenLane 2 / `sky130A`), formal equivalence/model checking (SymbiYosys), and pre-silicon side-channel assessment remain on the roadmap.
