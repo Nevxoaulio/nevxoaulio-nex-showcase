@@ -80,3 +80,8 @@
 This public README contains sanitized architectural descriptions, verification summaries, and interface snapshots only. Proprietary RTL source code, C99 firmware cores, internal testbenches, synthetic datasets, and EDA scripts are strictly excluded.
 
 For licensing, evaluation access, or custom ASIC/FPGA integration inquiries, contact **hariom@nevxoaulio.com**.
+## Stage 12 Benchtop & HIL Reference
+
+- **Silicon Macro Baseline:** `solararc_ctrl_macro` on `sky130A` (`RUN_2026-12-31_16-25-11` — Antenna, Netgen LVS, Magic DRC, Setup/Hold, Slew/Cap all clear).
+- **MCU / RoT Integration:** Zero-heap C99 `sw/mcu_port/` harness verified under `-std=c99 -Wall -Wextra -Werror` (`stub`, `vsg_bridge`, and `core_adapter` binding `gfm_vsg_core` + `afci_core_step` to trip-zone/RoT ACK gating).
+- **Target Benchtop Switch:** Infineon CoolSiC `IMZA120R014M1H` (`docs/benchtop/SIC_BENCHTOP_HIL_CHECKLIST.md` in platform repo; `STA-0441` SDC cleanup and `VSRC_LOC_FILES` IR-drop calibration tracked as carry-forward items).
